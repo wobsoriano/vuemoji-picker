@@ -31,9 +31,15 @@ export default defineComponent({
     pickerStyle: Object as PropType<VuemojiPickerStyle>,
   },
   emits: ['emojiClick', 'skinToneChange'],
-  data: () => ({
-    picker: new Picker(),
-  }),
+  data() {
+    const options: PickerConstructorOptions = {}
+    if (this.dataSource)
+      options.dataSource = this.dataSource
+    if (this.locale)
+      options.locale = this.locale
+
+    return { picker: new Picker(options) }
+  },
   watch: {
     $props: {
       handler() {
